@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
-<rect width="600" height="320" fill="#f5f5f1"/>
-<g stroke="#222" stroke-width="2.5" fill="white"><path d="M110 95H400V39H460M400 95H460M400 95V151H460M270 123V210M270 242V275" fill="none"/>
-<rect x="30" y="69" width="100" height="52"/><rect x="205" y="69" width="130" height="52" fill="#ffdf54"/>
-<rect x="460" y="18" width="110" height="42"/><rect x="460" y="74" width="110" height="42"/><rect x="460" y="130" width="110" height="42"/>
-<rect x="205" y="194" width="130" height="48"/><rect x="205" y="265" width="130" height="40"/></g>
-<g font-family="Arial,sans-serif" text-anchor="middle" font-size="19"><text x="80" y="102">12 V DC</text><text x="270" y="102">INA219</text><text x="515" y="46">LEDs</text><text x="515" y="102">Fan</text><text x="515" y="158">Motor</text><text x="270" y="225">ESP32</text><text x="270" y="292">LCD</text><text x="304" y="164">I²C</text></g></svg>
