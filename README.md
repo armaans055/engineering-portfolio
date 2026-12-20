@@ -1,6 +1,6 @@
 # Armaan Sandhu
 
-I study electrical engineering at UC Irvine. I’m interested in power grids, batteries and embedded systems.
+I study electrical engineering at UC Irvine and work on battery circuits, embedded systems and power grids.
 
 [Email](mailto:armaass3@uci.edu) · [GitHub](https://github.com/armaans055) · [LinkedIn](https://www.linkedin.com/in/armaan-sandhuee/)
 

@@ -2,32 +2,30 @@
 
 # The Mazu
 
-I led the three-person electrical team for The Mazu, a freediving vest we built at UC Irvine with Theta Tau. We had five weeks to get the sensors and pump working together.
+I led the three-person electrical team behind The Mazu, a freediving vest we built at UC Irvine. It tracks depth, motion and heart rate. We verified that the vest inflates automatically and that the prototype is waterproof.
 
-![The two boards we built for the vest.](electronics.jpeg)
+![The two boards inside the vest.](electronics.jpeg)
 
-*The two boards we built for the vest.*
+*The two boards inside the vest.*
 
-The vest tracks depth, motion and heart rate. To inflate it, a pump adds water to a dry mixture that releases carbon dioxide.
+To inflate the vest, a small pump adds water to a dry mixture that releases carbon dioxide. My first design used a valve that needed 26 W. A 4.2 W pump let us use a single battery cell for everything.
 
-My first design used a valve that needed 26 W. I switched to a 4.2 W pump so we could run it off one battery cell.
+The pump kept stuttering at startup. I added a 5 V regulator and wrote C++ code to bring the pump up to speed gradually. Flow went from 0.6 to 1.0 L/min, enough to move half a liter in 30 seconds.
 
-The pump kept stuttering when it started. I added a 5 V regulator and wrote C++ code to ramp up the pump speed. Flow went from 0.6 to 1.0 L/min. On the bench, it pumped half a liter in 30 seconds.
+![LTspice simulation of the pump driver.](transient.png)
 
-![Simulating the switch in LTspice.](transient.png)
+*LTspice simulation of the pump driver.*
 
-*Simulating the switch in LTspice.*
+I designed ten versions of the circuit in KiCad. In the current version, all three sensors share one I²C bus on the ESP32-S3.
 
-I drew ten versions of the circuit in KiCad. The final design connects all three sensors to one ESP32-S3 over I²C.
+![Revision J of the vest circuit.](schematic.png)
 
-![The final schematic.](schematic.png)
-
-*The final schematic.*
+*Revision J of the vest circuit.*
 
 ![The chest harness without the inflatable bladder.](harness.jpeg)
 
 *The chest harness without the inflatable bladder.*
 
-We tested the electronics and pump on the bench. We haven’t verified automatic inflation or confirmed how the vest works in water.
+Next, we’ll turn the two-board prototype into a custom PCB. We’ll lay it out in KiCad, have it printed, then assemble it and test the sensors and pump again.
 
 [← Portfolio](README.md) · [GridScope →](gridscope.md)

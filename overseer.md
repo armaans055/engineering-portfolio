@@ -2,23 +2,25 @@
 
 # OverseerBMS
 
-A battery can change while you’re testing it. I’m building a circuit to measure its impedance faster by testing several frequencies at once.
+A battery can change while I’m still measuring it. I’m building a circuit that tests several frequencies at once so I can measure impedance faster.
 
 ![Simulated impedance from 1 Hz to 1 kHz.](impedance.png)
 
 *Simulated impedance from 1 Hz to 1 kHz.*
 
-I compared ten frequencies applied together with the same ten tested one at a time. Combining them saves time, but their peaks can line up. To stay below the current limit, I have to make each signal smaller.
+The circuit changes the current slightly and measures how the voltage responds. I used ngspice to see how much the circuit itself affects the readings.
 
-![One frequency at a time versus all ten together.](comparison.png)
+In simulation, I tried ten frequencies one at a time and then all ten together. Testing them together saves time, but their peaks can overlap. I have to reduce each signal’s amplitude to stay within the same current limit.
 
-*One frequency at a time versus all ten together.*
+![Testing one frequency at a time versus all ten at once.](comparison.png)
 
-The circuit varies the current and measures how the voltage changes. I’m using KiCad and ngspice to check how much the circuit itself changes the signal before I build it.
+*Testing one frequency at a time versus all ten at once.*
 
-![The measurement circuit in KiCad.](sheet.png)
+![My measurement circuit in KiCad.](sheet.png)
 
-*The measurement circuit in KiCad.*
+*My measurement circuit in KiCad.*
+
+Next, I’ll build the circuit and test it with a resistor and capacitor of known values. I’ll time both methods and compare each reading with the calculated impedance.
 
 [View on GitHub](https://github.com/armaans055/OverseerBMS)
 

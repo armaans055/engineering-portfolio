@@ -2,33 +2,33 @@
 
 # 16S battery controller
 
-One weak cell can stop a battery pack from delivering power while the others still have charge. I wanted to see how much of that charge I could recover.
+A battery pack can run out of usable power when just one cell runs low. I wanted to see how much charge I could recover by moving energy from the fullest cell back into the pack.
 
-![The cell monitor in KiCad.](monitor.png)
+![The 16-cell monitor board in KiCad.](monitor.png)
 
-*The cell monitor in KiCad.*
+*The 16-cell monitor board in KiCad.*
 
-I designed two boards. One measures 16 cells and moves energy from the fullest cell back into the pack. The other measures current, controls the contactors and handles communication.
+I designed two boards. One monitors the cells and moves charge. The other measures current, controls the contactors and handles communication.
 
-![Each block on the monitor board serves one cell.](monitor-layout.png)
+![Each repeated section serves one cell.](monitor-layout.png)
 
-*Each block on the monitor board serves one cell.*
+*Each repeated section serves one cell.*
 
-I built a virtual pack in PyBaMM. After six hours of active balancing, it delivered 3.26 Ah at 2 A, compared with 2.99 Ah without balancing.
+I built a virtual pack in PyBaMM and ran a 2 A discharge test. After six hours of active balancing, the pack delivered 3.26 Ah. With balancing turned off, it delivered 2.99 Ah.
 
-I also compared active balancing with passive balancing, which burns off excess charge as heat. To reach the same spread in charge, the active design lost 4.65 Wh and the passive design lost 23.12 Wh. I used 1 A for active balancing and 100 mA for passive balancing.
+Passive balancing drains the fuller cells through resistors. I ran both designs until the cells reached the same spread in charge. Passive balancing lost 23.12 Wh and active balancing lost 4.65 Wh. I modeled passive balancing at 100 mA and active balancing at 1 A.
 
-![The enclosure, boards and cells in FreeCAD.](exploded.png)
+![How the boards and cells fit inside the enclosure.](exploded.png)
 
-*The enclosure, boards and cells in FreeCAD.*
+*How the boards and cells fit inside the enclosure.*
 
-I tested what happens when a thermal contact comes loose. With weak cooling and extra heat at the lid, the board reached 81.2 °C in simulation. Losing both heat paths on one transistor pushed it to 98.3 °C.
+I also simulated a loose thermal contact. With weak cooling and extra heat at the lid, the board reached 81.2 °C. When one transistor lost both paths to the lid, the temperature reached 98.3 °C.
 
-![Board temperatures with and without a heat path to the lid.](bridge.png)
+![Board temperatures with and without a path for heat to reach the lid.](bridge.png)
 
-*Board temperatures with and without a heat path to the lid.*
+*Board temperatures with and without a path for heat to reach the lid.*
 
-I wrote the drivers in C and tested a separate control model in 25 scenarios. Both boards passed KiCad’s checks. I haven’t built the hardware yet.
+I wrote the drivers in C and tested a separate control model in 25 scenarios. Both boards passed KiCad’s design checks. I haven’t built the hardware yet.
 
 [View on GitHub](https://github.com/armaans055/module-16s)
 

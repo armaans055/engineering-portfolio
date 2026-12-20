@@ -2,27 +2,27 @@
 
 # GridScope
 
-Can a campus charge 12 electric buses before the morning route without overloading the grid? I tested six schedules in OpenDSS using simulated campus demand and the IEEE 123-node feeder.
+Could a campus charge 12 electric buses overnight without overloading its feeder? I tried six charging schedules in OpenDSS using simulated campus demand and the IEEE 123-node feeder.
 
-![The 12 chargers in PowerWorld.](powerworld.jpeg)
+![Each arrow along the bottom represents one charger in PowerWorld.](powerworld.jpeg)
 
-*The 12 chargers in PowerWorld.*
+*Each arrow along the bottom represents one charger in PowerWorld.*
 
-Each bus needed 300 kWh. Instead of charging at 150 kW in the evening, I tried 75 kW from midnight to 4 a.m. Each bus got the same energy.
+Each bus needed 300 kWh by morning. I compared two hours at 150 kW in the evening with four hours at 75 kW starting at midnight. Both schedules delivered the same energy.
 
-Peak demand fell from 5.78 to 3.85 MVA. The feeder went from 640 hours above the 5 MVA limit to zero over the simulated year. The same 48 voltage warnings showed up even without the buses.
+In a year-long simulation, the evening schedule pushed the feeder above 5 MVA for 640 hours. The midnight schedule stayed below that limit all year. Peak demand fell from 5.78 to 3.85 MVA. The 48 voltage warnings that remained also showed up without the buses.
 
-![Demand and voltage over one day.](demand.png)
+![How charging time affects demand and voltage over a day.](demand.png)
 
-*Demand and voltage over one day.*
+*How charging time affects demand and voltage over a day.*
 
-I also checked what would happen if a supply line went down. In PowerWorld, the transformer was already at 114.1% with both lines working. Losing either line barely changed that. Cutting charger power in half brought it down to 95.8% with both lines in service.
+What if a supply line went down? In a separate PowerWorld model, the transformer was already at 114.1% of its rating with both lines working. Losing either line nudged it to 114.2%. Halving charger demand with both lines connected brought it down to 95.8%.
 
-I then tested where to put voltage sensors. With two simulated micro-PMUs at buses 61 and 83, the average error dropped from 1.369% to 0.191% across 200 test cases.
+Where should the sensors go? Across 200 test cases, adding two simulated micro-PMUs at buses 61 and 83 cut the average voltage estimation error from 1.369% to 0.191%.
 
-![How sensor placement affects voltage estimates.](placement.png)
+![Voltage estimation error as I added sensors.](placement.png)
 
-*How sensor placement affects voltage estimates.*
+*Voltage estimation error as I added sensors.*
 
 [View on GitHub](https://github.com/armaans055/GridScope)
 

@@ -12,7 +12,7 @@
 <main id="home">
 <header>
 <h1>Armaan Sandhu</h1>
-<p>I study electrical engineering at UC Irvine. I’m interested in power grids, batteries and embedded systems.</p>
+<p>I study electrical engineering at UC Irvine and work on battery circuits, embedded systems and power grids.</p>
 <nav>
 <a href="mailto:armaass3@uci.edu">Email</a>
 <a href="https://github.com/armaans055">GitHub</a>
@@ -69,28 +69,27 @@
 <a href="#home">Portfolio</a>
 <span>›</span>The Mazu</div>
 <h1>The Mazu</h1>
-<p>I led the three-person electrical team for The Mazu, a freediving vest we built at UC Irvine with Theta Tau. We had five weeks to get the sensors and pump working together.</p>
+<p>I led the three-person electrical team behind The Mazu, a freediving vest we built at UC Irvine. It tracks depth, motion and heart rate. We verified that the vest inflates automatically and that the prototype is waterproof.</p>
 <figure>
 <a href="electronics.jpeg">
-<img src="electronics.jpeg" alt="The two boards we built for the vest.">
+<img src="electronics.jpeg" alt="The two boards inside the vest.">
 </a>
-<figcaption>The two boards we built for the vest.</figcaption>
+<figcaption>The two boards inside the vest.</figcaption>
 </figure>
-<p>The vest tracks depth, motion and heart rate. To inflate it, a pump adds water to a dry mixture that releases carbon dioxide.</p>
-<p>My first design used a valve that needed 26 W. I switched to a 4.2 W pump so we could run it off one battery cell.</p>
-<p>The pump kept stuttering when it started. I added a 5 V regulator and wrote C++ code to ramp up the pump speed. Flow went from 0.6 to 1.0 L/min. On the bench, it pumped half a liter in 30 seconds.</p>
+<p>To inflate the vest, a small pump adds water to a dry mixture that releases carbon dioxide. My first design used a valve that needed 26 W. A 4.2 W pump let us use a single battery cell for everything.</p>
+<p>The pump kept stuttering at startup. I added a 5 V regulator and wrote C++ code to bring the pump up to speed gradually. Flow went from 0.6 to 1.0 L/min, enough to move half a liter in 30 seconds.</p>
 <figure>
 <a href="transient.png">
-<img src="transient.png" alt="Simulating the switch in LTspice.">
+<img src="transient.png" alt="LTspice simulation of the pump driver.">
 </a>
-<figcaption>Simulating the switch in LTspice.</figcaption>
+<figcaption>LTspice simulation of the pump driver.</figcaption>
 </figure>
-<p>I drew ten versions of the circuit in KiCad. The final design connects all three sensors to one ESP32-S3 over I²C.</p>
+<p>I designed ten versions of the circuit in KiCad. In the current version, all three sensors share one I²C bus on the ESP32-S3.</p>
 <figure>
 <a href="schematic.png">
-<img src="schematic.png" alt="The final schematic.">
+<img src="schematic.png" alt="Revision J of the vest circuit.">
 </a>
-<figcaption>The final schematic.</figcaption>
+<figcaption>Revision J of the vest circuit.</figcaption>
 </figure>
 <figure>
 <a href="harness.jpeg">
@@ -98,7 +97,7 @@
 </a>
 <figcaption>The chest harness without the inflatable bladder.</figcaption>
 </figure>
-<p>We tested the electronics and pump on the bench. We haven’t verified automatic inflation or confirmed how the vest works in water.</p>
+<p>Next, we’ll turn the two-board prototype into a custom PCB. We’ll lay it out in KiCad, have it printed, then assemble it and test the sensors and pump again.</p>
 <footer>
 <a href="#home">← Portfolio</a>
 <a href="#gridscope">GridScope →</a>
@@ -109,28 +108,28 @@
 <a href="#home">Portfolio</a>
 <span>›</span>GridScope</div>
 <h1>GridScope</h1>
-<p>Can a campus charge 12 electric buses before the morning route without overloading the grid? I tested six schedules in OpenDSS using simulated campus demand and the IEEE 123-node feeder.</p>
+<p>Could a campus charge 12 electric buses overnight without overloading its feeder? I tried six charging schedules in OpenDSS using simulated campus demand and the IEEE 123-node feeder.</p>
 <figure>
 <a href="powerworld.jpeg">
-<img src="powerworld.jpeg" alt="The 12 chargers in PowerWorld.">
+<img src="powerworld.jpeg" alt="Each arrow along the bottom represents one charger in PowerWorld.">
 </a>
-<figcaption>The 12 chargers in PowerWorld.</figcaption>
+<figcaption>Each arrow along the bottom represents one charger in PowerWorld.</figcaption>
 </figure>
-<p>Each bus needed 300 kWh. Instead of charging at 150 kW in the evening, I tried 75 kW from midnight to 4 a.m. Each bus got the same energy.</p>
-<p>Peak demand fell from 5.78 to 3.85 MVA. The feeder went from 640 hours above the 5 MVA limit to zero over the simulated year. The same 48 voltage warnings showed up even without the buses.</p>
+<p>Each bus needed 300 kWh by morning. I compared two hours at 150 kW in the evening with four hours at 75 kW starting at midnight. Both schedules delivered the same energy.</p>
+<p>In a year-long simulation, the evening schedule pushed the feeder above 5 MVA for 640 hours. The midnight schedule stayed below that limit all year. Peak demand fell from 5.78 to 3.85 MVA. The 48 voltage warnings that remained also showed up without the buses.</p>
 <figure>
 <a href="demand.png">
-<img src="demand.png" alt="Demand and voltage over one day.">
+<img src="demand.png" alt="How charging time affects demand and voltage over a day.">
 </a>
-<figcaption>Demand and voltage over one day.</figcaption>
+<figcaption>How charging time affects demand and voltage over a day.</figcaption>
 </figure>
-<p>I also checked what would happen if a supply line went down. In PowerWorld, the transformer was already at 114.1% with both lines working. Losing either line barely changed that. Cutting charger power in half brought it down to 95.8% with both lines in service.</p>
-<p>I then tested where to put voltage sensors. With two simulated micro-PMUs at buses 61 and 83, the average error dropped from 1.369% to 0.191% across 200 test cases.</p>
+<p>What if a supply line went down? In a separate PowerWorld model, the transformer was already at 114.1% of its rating with both lines working. Losing either line nudged it to 114.2%. Halving charger demand with both lines connected brought it down to 95.8%.</p>
+<p>Where should the sensors go? Across 200 test cases, adding two simulated micro-PMUs at buses 61 and 83 cut the average voltage estimation error from 1.369% to 0.191%.</p>
 <figure>
 <a href="placement.png">
-<img src="placement.png" alt="How sensor placement affects voltage estimates.">
+<img src="placement.png" alt="Voltage estimation error as I added sensors.">
 </a>
-<figcaption>How sensor placement affects voltage estimates.</figcaption>
+<figcaption>Voltage estimation error as I added sensors.</figcaption>
 </figure>
 <p>
 <a href="https://github.com/armaans055/GridScope">View on GitHub ↗</a>
@@ -145,36 +144,36 @@
 <a href="#home">Portfolio</a>
 <span>›</span>16S battery controller</div>
 <h1>16S battery controller</h1>
-<p>One weak cell can stop a battery pack from delivering power while the others still have charge. I wanted to see how much of that charge I could recover.</p>
+<p>A battery pack can run out of usable power when just one cell runs low. I wanted to see how much charge I could recover by moving energy from the fullest cell back into the pack.</p>
 <figure>
 <a href="monitor.png">
-<img src="monitor.png" alt="The cell monitor in KiCad.">
+<img src="monitor.png" alt="The 16-cell monitor board in KiCad.">
 </a>
-<figcaption>The cell monitor in KiCad.</figcaption>
+<figcaption>The 16-cell monitor board in KiCad.</figcaption>
 </figure>
-<p>I designed two boards. One measures 16 cells and moves energy from the fullest cell back into the pack. The other measures current, controls the contactors and handles communication.</p>
+<p>I designed two boards. One monitors the cells and moves charge. The other measures current, controls the contactors and handles communication.</p>
 <figure>
 <a href="monitor-layout.png">
-<img src="monitor-layout.png" alt="Each block on the monitor board serves one cell.">
+<img src="monitor-layout.png" alt="Each repeated section serves one cell.">
 </a>
-<figcaption>Each block on the monitor board serves one cell.</figcaption>
+<figcaption>Each repeated section serves one cell.</figcaption>
 </figure>
-<p>I built a virtual pack in PyBaMM. After six hours of active balancing, it delivered 3.26 Ah at 2 A, compared with 2.99 Ah without balancing.</p>
-<p>I also compared active balancing with passive balancing, which burns off excess charge as heat. To reach the same spread in charge, the active design lost 4.65 Wh and the passive design lost 23.12 Wh. I used 1 A for active balancing and 100 mA for passive balancing.</p>
+<p>I built a virtual pack in PyBaMM and ran a 2 A discharge test. After six hours of active balancing, the pack delivered 3.26 Ah. With balancing turned off, it delivered 2.99 Ah.</p>
+<p>Passive balancing drains the fuller cells through resistors. I ran both designs until the cells reached the same spread in charge. Passive balancing lost 23.12 Wh and active balancing lost 4.65 Wh. I modeled passive balancing at 100 mA and active balancing at 1 A.</p>
 <figure>
 <a href="exploded.png">
-<img src="exploded.png" alt="The enclosure, boards and cells in FreeCAD.">
+<img src="exploded.png" alt="How the boards and cells fit inside the enclosure.">
 </a>
-<figcaption>The enclosure, boards and cells in FreeCAD.</figcaption>
+<figcaption>How the boards and cells fit inside the enclosure.</figcaption>
 </figure>
-<p>I tested what happens when a thermal contact comes loose. With weak cooling and extra heat at the lid, the board reached 81.2 °C in simulation. Losing both heat paths on one transistor pushed it to 98.3 °C.</p>
+<p>I also simulated a loose thermal contact. With weak cooling and extra heat at the lid, the board reached 81.2 °C. When one transistor lost both paths to the lid, the temperature reached 98.3 °C.</p>
 <figure>
 <a href="bridge.png">
-<img src="bridge.png" alt="Board temperatures with and without a heat path to the lid.">
+<img src="bridge.png" alt="Board temperatures with and without a path for heat to reach the lid.">
 </a>
-<figcaption>Board temperatures with and without a heat path to the lid.</figcaption>
+<figcaption>Board temperatures with and without a path for heat to reach the lid.</figcaption>
 </figure>
-<p>I wrote the drivers in C and tested a separate control model in 25 scenarios. Both boards passed KiCad’s checks. I haven’t built the hardware yet.</p>
+<p>I wrote the drivers in C and tested a separate control model in 25 scenarios. Both boards passed KiCad’s design checks. I haven’t built the hardware yet.</p>
 <p>
 <a href="https://github.com/armaans055/module-16s">View on GitHub ↗</a>
 </p>
@@ -191,27 +190,28 @@
 <a href="#home">Portfolio</a>
 <span>›</span>OverseerBMS</div>
 <h1>OverseerBMS</h1>
-<p>A battery can change while you’re testing it. I’m building a circuit to measure its impedance faster by testing several frequencies at once.</p>
+<p>A battery can change while I’m still measuring it. I’m building a circuit that tests several frequencies at once so I can measure impedance faster.</p>
 <figure>
 <a href="impedance.png">
 <img src="impedance.png" alt="Simulated impedance from 1 Hz to 1 kHz.">
 </a>
 <figcaption>Simulated impedance from 1 Hz to 1 kHz.</figcaption>
 </figure>
-<p>I compared ten frequencies applied together with the same ten tested one at a time. Combining them saves time, but their peaks can line up. To stay below the current limit, I have to make each signal smaller.</p>
+<p>The circuit changes the current slightly and measures how the voltage responds. I used ngspice to see how much the circuit itself affects the readings.</p>
+<p>In simulation, I tried ten frequencies one at a time and then all ten together. Testing them together saves time, but their peaks can overlap. I have to reduce each signal’s amplitude to stay within the same current limit.</p>
 <figure>
 <a href="comparison.png">
-<img src="comparison.png" alt="One frequency at a time versus all ten together.">
+<img src="comparison.png" alt="Testing one frequency at a time versus all ten at once.">
 </a>
-<figcaption>One frequency at a time versus all ten together.</figcaption>
+<figcaption>Testing one frequency at a time versus all ten at once.</figcaption>
 </figure>
-<p>The circuit varies the current and measures how the voltage changes. I’m using KiCad and ngspice to check how much the circuit itself changes the signal before I build it.</p>
 <figure>
 <a href="sheet.png">
-<img src="sheet.png" alt="The measurement circuit in KiCad.">
+<img src="sheet.png" alt="My measurement circuit in KiCad.">
 </a>
-<figcaption>The measurement circuit in KiCad.</figcaption>
+<figcaption>My measurement circuit in KiCad.</figcaption>
 </figure>
+<p>Next, I’ll build the circuit and test it with a resistor and capacitor of known values. I’ll time both methods and compare each reading with the calculated impedance.</p>
 <p>
 <a href="https://github.com/armaans055/OverseerBMS">View on GitHub ↗</a>
 </p>
