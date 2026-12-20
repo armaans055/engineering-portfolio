@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Armaan Sandhu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+<header>
+<h1>Armaan Sandhu</h1>
+<p>I’m an electrical engineering student at UC Irvine. I work on power systems, battery electronics and embedded hardware. Lately I’ve been figuring out when to charge a fleet of buses and how to move charge between battery cells.</p>
+<nav>
+<a href="mailto:armaass3@uci.edu">Email</a>
+<a href="https://github.com/armaans055">GitHub</a>
+<a href="https://www.linkedin.com/in/armaan-sandhuee/">LinkedIn</a>
+</nav>
+</header>
+<h2>Engineering projects</h2>
+<a class="work" href="#gridscope">
+<img class="chart" src="schedules.png" alt="">
+<div>
+<b>GridScope</b>
+<span>Can a campus charge 12 electric buses overnight without overloading its feeder?</span>
+</div>
+</a>
+<a class="work" href="#mazu">
+<img class="" src="electronics.jpeg" alt="">
+<div>
+<b>The Mazu</b>
+<span>A freediving vest prototype, from the first schematic to a pump that starts reliably on the bench.</span>
+</div>
+</a>
+<a class="work" href="#module">
+<img class="" src="monitor-layout.png" alt="">
+<div>
+<b>16S battery controller</b>
+<span>Two four-layer boards and a virtual battery pack for comparing active and passive cell balancing.</span>
+</div>
+</a>
+<a class="work" href="#overseer">
+<img class="chart" src="impedance.png" alt="">
+<div>
+<b>OverseerBMS</b>
+<span>How quickly can I measure impedance before the battery itself starts to change?</span>
+</div>
+</a>
+<a class="work" href="#distribution">
+<img class="" src="panel.svg" alt="">
+<div>
+<b>12 V distribution panel</b>
+<span>A tabletop power panel with three loads and a live meter.</span>
+</div>
+</a>
+<h2>Earlier web projects</h2>
+<p>Small sites and browser games I built while learning HTML, CSS and JavaScript.</p>
+<div class="links">
+<a href="https://github.com/armaans055/odin-calculator">Calculator</a>
+<a href="https://github.com/armaans055/odin-etch-a-sketch">Etch A Sketch</a>
+<a href="https://github.com/armaans055/tic-tac-toe">Tic-tac-toe</a>
+<a href="https://github.com/armaans055/odin-rock-paper-scissors">Rock paper scissors</a>
+<a href="https://github.com/armaans055/mythology-web">Mythology</a>
+<a href="https://github.com/armaans055/odin-admin">Admin dashboard</a>
+<a href="https://github.com/armaans055/odin-signup">Sign-up form</a>
+<a href="https://github.com/armaans055/odin-landing">Landing page</a>
+<a href="https://github.com/armaans055/odin-recipes">Recipes</a>
+<a href="https://github.com/armaans055/jspractice">JavaScript practice</a>
+</div>
+<footer>
+<span>Armaan Sandhu · Irvine, CA</span>
+<a href="#home">Back to top ↑</a>
+</footer>
+</main>
+<article id="gridscope" hidden>
+<div class="crumb">
+<a href="#home">Portfolio</a>
+<span>›</span>GridScope</div>
+<h1>GridScope</h1>
+<p>Each bus needs 300 kWh before the morning route. That leaves two decisions. When should the chargers start, and how should they share power? I used synthetic loads on the IEEE 123-node feeder to test six schedules in OpenDSS.</p>
+<figure>
+<a href="schedules.png">
+<img src="schedules.png" alt="Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.">
+</a>
+<figcaption>Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.</figcaption>
+</figure>
+<h2>A four-hour window</h2>
+<p>At 6 p.m., twelve 150 kW chargers add 1.8 MW just as campus demand is high. I moved the start to midnight and gave each bus 75 kW for four hours. A second option was to charge six buses at full power, then switch groups at 2 a.m.</p>
+<p>In the annual model, the overnight schedule cut peak demand from 5.78 to 3.85 MVA. The evening schedule exceeded the 5 MVA limit for 640 hours. The overnight schedule stayed below it all year.</p>
+<p>I would start with overnight charging. All 48 remaining voltage flags also occurred without depot charging. Before using that schedule at a real depot, I would check vehicle return times, charger losses and feeder ratings.</p>
+<figure>
+<a href="demand.png">
+<img src="demand.png" alt="Simulated feeder demand and minimum voltage over one day.">
+</a>
+<figcaption>Simulated feeder demand and minimum voltage over one day.</figcaption>
+</figure>
+<h2>What happens if a line opens?</h2>
+<figure>
+<a href="powerworld.jpeg">
+<img src="powerworld.jpeg" alt="PowerWorld model with a separate load for each charger.">
+</a>
+<figcaption>PowerWorld model with a separate load for each charger.</figcaption>
+</figure>
+<p>In a separate PowerWorld study, the transformer was already at 114.1% with both supply paths in service. Opening either line raised loading to 114.2%. Halving charger demand at the same campus load brought the intact case down to 95.8%. That comparison helped me isolate the effect of the charging limit.</p>
+<h2>Where to measure voltage</h2>
+<p>I tested sensor locations against 200 held-out feeder states. At 0.226% total vector error, two simulated micro-PMUs at buses 61 and 83 reduced voltage estimation error from 1.369% to 0.191%. Changing the assumed sensor accuracy also changed the best locations.</p>
+<figure>
+<a href="placement.png">
+<img src="placement.png" alt="Voltage estimation error versus the number of measurement locations.">
+</a>
+<figcaption>Voltage estimation error versus the number of measurement locations.</figcaption>
+</figure>
+<p>
+<a href="https://github.com/armaans055/GridScope">Project files on GitHub ↗</a>
+</p>
+<footer>
+<a href="#home">← Portfolio</a>
+<a href="#mazu">The Mazu →</a>
+</footer>
+</article>
+<article id="mazu" hidden>
+<div class="crumb">
+<a href="#home">Portfolio</a>
+<span>›</span>The Mazu</div>
+<h1>The Mazu</h1>
+<p>I led the three-person electrical team on an 11-person Theta Tau project at UC Irvine. In five weeks we built a wearable device that monitors depth, motion and heart rate. The idea was to pump water into a bladder of reactants to produce carbon dioxide for inflation.</p>
+<figure>
+<a href="electronics.jpeg">
+<img src="electronics.jpeg" alt="The two-board prototype after soldering and assembly.">
+</a>
+<figcaption>The two-board prototype after soldering and assembly.</figcaption>
+</figure>
+<h2>Why I dropped the solenoid</h2>
+<p>The first valve measured 5.5 Ω. At 12 V, the coil alone would draw about 26 W. I switched to a 4.2 W diaphragm pump so we could use a single lithium-polymer cell.</p>
+<p>The pump stuttered at startup. I added a 5 V pre-regulator and wrote a PWM soft start in C++. Flow rose from 0.6 to 1.0 L/min. On the bench, 500 mL took about 30 seconds.</p>
+<figure>
+<a href="transient.png">
+<img src="transient.png" alt="LTspice simulation of the actuator switching transient.">
+</a>
+<figcaption>LTspice simulation of the actuator switching transient.</figcaption>
+</figure>
+<h2>Ten schematic revisions</h2>
+<p>I drew revisions A through J in KiCad. An ESP32-S3 communicates with the MAX30102, BMI270 and MS5837 sensors over one I²C bus. The power circuit supplies 3.3 V, 5 V and 12 V rails.</p>
+<figure>
+<a href="schematic.png">
+<img src="schematic.png" alt="Revision J of the electrical schematic.">
+</a>
+<figcaption>Revision J of the electrical schematic.</figcaption>
+</figure>
+<figure>
+<a href="harness.jpeg">
+<img src="harness.jpeg" alt="Chest harness with the electronics enclosure and no inflation bladder.">
+</a>
+<figcaption>Chest harness with the electronics enclosure and no inflation bladder.</figcaption>
+</figure>
+<p>The team tested the electronics and pump on the bench. Automatic triggering and in-water operation remain unverified.</p>
+<footer>
+<a href="#home">← Portfolio</a>
+<a href="#module">16S battery controller →</a>
+</footer>
+</article>
+<article id="module" hidden>
+<div class="crumb">
+<a href="#home">Portfolio</a>
+<span>›</span>16S battery controller</div>
+<h1>16S battery controller</h1>
+<p>A weak cell can end a discharge while the rest of the string still has energy. I wanted to know how much capacity I could recover by sending energy from the fullest cell back to the stack.</p>
+<figure>
+<a href="monitor.png">
+<img src="monitor.png" alt="KiCad render of the monitor board and its sixteen flyback stages.">
+</a>
+<figcaption>KiCad render of the monitor board and its sixteen flyback stages.</figcaption>
+</figure>
+<h2>Moving charge between cells</h2>
+<p>I routed a monitor around the LTC6813-1 and sixteen LT8584 converters. A separate STM32G474 board handles contactors, current sensing, CAN FD and isoSPI. Both boards passed KiCad electrical and layout checks. The hardware has not been built or qualified.</p>
+<figure>
+<a href="monitor-layout.png">
+<img src="monitor-layout.png" alt="Outer copper layers of the monitor board. Each repeated block serves one cell.">
+</a>
+<figcaption>Outer copper layers of the monitor board. Each repeated block serves one cell.</figcaption>
+</figure>
+<h2>Comparing like endpoints</h2>
+<p>I varied cell capacity and resistance in a PyBaMM pack model and used an extended Kalman filter to estimate charge. After six hours of balancing, a 2 A discharge delivered 3.258 Ah with active balancing and 2.992 Ah with balancing disabled.</p>
+<p>At the same final spread in state of charge, simulated balancing losses fell from 23.12 Wh to 4.65 Wh. I modeled 1 A active balancing at 80% return efficiency and 100 mA passive balancing. The current difference matters when comparing convergence times.</p>
+<figure>
+<a href="exploded.png">
+<img src="exploded.png" alt="FreeCAD assembly showing the lid, circuit boards, cells and enclosure.">
+</a>
+<figcaption>FreeCAD assembly showing the lid, circuit boards, cells and enclosure.</figcaption>
+</figure>
+<h2>When a thermal contact lifts</h2>
+<p>With one detached contact, weak cooling and extra heat at the lid, the worst modeled PCB temperature was 81.2 °C at 25 °C ambient. Losing both paths at Q101 raised it to 98.28 °C. That second failure is why the attachment design matters.</p>
+<figure>
+<a href="bridge.png">
+<img src="bridge.png" alt="Simulated board temperature with and without a heat path to the lid.">
+</a>
+<figcaption>Simulated board temperature with and without a heat path to the lid.</figcaption>
+</figure>
+<p>I wrote the embedded drivers in C and checked a separate supervisor model against 25 scenarios, including welded contacts and precharge timeouts.</p>
+<p>
+<a href="https://github.com/armaans055/module-16s">Project files on GitHub ↗</a>
+</p>
+<p>
+<a href="fmea.pdf" download="fmea.pdf">Failure mode analysis (PDF)</a>
+</p>
+<footer>
+<a href="#home">← Portfolio</a>
+<a href="#overseer">OverseerBMS →</a>
+</footer>
+</article>
+<article id="overseer" hidden>
+<div class="crumb">
+<a href="#home">Portfolio</a>
+<span>›</span>OverseerBMS</div>
+<h1>OverseerBMS</h1>
+<p>A slow frequency sweep assumes the cell stays roughly the same throughout the test. I’m working on a small circuit that perturbs current and measures the voltage response at several frequencies at once.</p>
+<figure>
+<a href="impedance.png">
+<img src="impedance.png" alt="Simulated impedance compared with the reference circuit from 1 Hz to 1 kHz.">
+</a>
+<figcaption>Simulated impedance compared with the reference circuit from 1 Hz to 1 kHz.</figcaption>
+</figure>
+<h2>One frequency or ten?</h2>
+<p>I compared a stepped sine sweep with ten superimposed tones in simulation. Combining tones shortens the acquisition, but the peaks can add together. With a fixed current limit, each frequency gets a smaller share of the signal.</p>
+<figure>
+<a href="comparison.png">
+<img src="comparison.png" alt="Stepped sine and multisine estimates under simulated measurement conditions.">
+</a>
+<figcaption>Stepped sine and multisine estimates under simulated measurement conditions.</figcaption>
+</figure>
+<h2>The measurement circuit</h2>
+<p>The proposed front end uses a controlled current sink, Kelvin voltage sensing and a shunt. I’m using KiCad and ngspice to check how the analog stages affect phase and gain before testing hardware.</p>
+<figure>
+<a href="sheet.png">
+<img src="sheet.png" alt="KiCad schematic of the analog front end.">
+</a>
+<figcaption>KiCad schematic of the analog front end.</figcaption>
+</figure>
+<p>
+<a href="https://github.com/armaans055/OverseerBMS">Project files on GitHub ↗</a>
+</p>
+<footer>
+<a href="#home">← Portfolio</a>
+<a href="#distribution">12 V distribution panel →</a>
+</footer>
+</article>
+<article id="distribution" hidden>
+<div class="crumb">
+<a href="#home">Portfolio</a>
+<span>›</span>12 V distribution panel</div>
+<h1>12 V distribution panel</h1>
+<p>I wanted to see what happens at the supply when I switch on one branch at a time. I built a 12 V DC panel with LED lighting, a fan and a motor, then measured the combined load.</p>
+<figure>
+<a href="panel.svg">
+<img src="panel.svg" alt="Functional diagram of the three loads and the measurement path.">
+</a>
+<figcaption>Functional diagram of the three loads and the measurement path.</figcaption>
+</figure>
+<h2>From simulation to perfboard</h2>
+<p>I checked the circuit in Multisim and Tinkercad before moving it from a breadboard to soldered protoboard. I used an ESP32 to read the INA219 sensor over I²C and wrote the display code in C++.</p>
+<p>The LCD showed voltage, current and power. Switching loads individually let me compare the change in total current with each branch current and check the measurements against Kirchhoff’s current law.</p>
+<footer>
+<a href="#home">← Portfolio</a>
+<a href="#gridscope">GridScope →</a>
+</footer>
+</article>
+<dialog aria-label="Full size figure">
+<img alt="">
+<button aria-label="Close">×</button>
+</dialog>
+<script src="site.js">
+</script>
+</body>
+</html>
