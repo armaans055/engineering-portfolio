@@ -21,7 +21,7 @@
 </header>
 <h2>Engineering projects</h2>
 <a class="work" href="#gridscope">
-<img class="chart" src="schedules.png" alt="">
+<img class="chart" src="powerworld.jpeg" alt="">
 <div>
 <b>GridScope</b>
 <span>Can a campus charge 12 electric buses overnight without overloading its feeder?</span>
@@ -81,10 +81,10 @@
 <h1>GridScope</h1>
 <p>Each bus needs 300 kWh before the morning route. That leaves two decisions. When should the chargers start, and how should they share power? I used synthetic loads on the IEEE 123-node feeder to test six schedules in OpenDSS.</p>
 <figure>
-<a href="schedules.png">
-<img src="schedules.png" alt="Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.">
+<a href="powerworld.jpeg">
+<img src="powerworld.jpeg" alt="PowerWorld model with a separate load for each charger.">
 </a>
-<figcaption>Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.</figcaption>
+<figcaption>PowerWorld model with a separate load for each charger.</figcaption>
 </figure>
 <h2>A four-hour window</h2>
 <p>At 6 p.m., twelve 150 kW chargers add 1.8 MW just as campus demand is high. I moved the start to midnight and gave each bus 75 kW for four hours. A second option was to charge six buses at full power, then switch groups at 2 a.m.</p>
@@ -97,12 +97,6 @@
 <figcaption>Simulated feeder demand and minimum voltage over one day.</figcaption>
 </figure>
 <h2>What happens if a line opens?</h2>
-<figure>
-<a href="powerworld.jpeg">
-<img src="powerworld.jpeg" alt="PowerWorld model with a separate load for each charger.">
-</a>
-<figcaption>PowerWorld model with a separate load for each charger.</figcaption>
-</figure>
 <p>In a separate PowerWorld study, the transformer was already at 114.1% with both supply paths in service. Opening either line raised loading to 114.2%. Halving charger demand at the same campus load brought the intact case down to 95.8%. That comparison helped me isolate the effect of the charging limit.</p>
 <h2>Where to measure voltage</h2>
 <p>I tested sensor locations against 200 held-out feeder states. At 0.226% total vector error, two simulated micro-PMUs at buses 61 and 83 reduced voltage estimation error from 1.369% to 0.191%. Changing the assumed sensor accuracy also changed the best locations.</p>

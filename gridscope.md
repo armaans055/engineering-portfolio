@@ -4,9 +4,9 @@
 
 Each bus needs 300 kWh before the morning route. That leaves two decisions. When should the chargers start, and how should they share power? I used synthetic loads on the IEEE 123-node feeder to test six schedules in OpenDSS.
 
-![Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.](schedules.png)
+![PowerWorld model with a separate load for each charger.](powerworld.jpeg)
 
-*Each row is one bus. All three schedules deliver 3.6 MWh to the fleet.*
+*PowerWorld model with a separate load for each charger.*
 
 ## A four-hour window
 
@@ -21,10 +21,6 @@ I would start with overnight charging. All 48 remaining voltage flags also occur
 *Simulated feeder demand and minimum voltage over one day.*
 
 ## What happens if a line opens?
-
-![PowerWorld model with a separate load for each charger.](powerworld.jpeg)
-
-*PowerWorld model with a separate load for each charger.*
 
 In a separate PowerWorld study, the transformer was already at 114.1% with both supply paths in service. Opening either line raised loading to 114.2%. Halving charger demand at the same campus load brought the intact case down to 95.8%. That comparison helped me isolate the effect of the charging limit.
 

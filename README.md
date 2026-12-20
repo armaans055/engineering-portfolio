@@ -10,7 +10,7 @@ I’m an electrical engineering student at UC Irvine. I work on power systems, b
 
 Can a campus charge 12 electric buses overnight without overloading its feeder?
 
-[![GridScope](schedules.png)](gridscope.md)
+[![GridScope](powerworld.jpeg)](gridscope.md)
 
 ### [The Mazu](mazu.md)
 
