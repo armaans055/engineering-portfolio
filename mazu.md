@@ -2,34 +2,32 @@
 
 # The Mazu
 
-I led the three-person electrical team on an 11-person Theta Tau project at UC Irvine. In five weeks we built a wearable device that monitors depth, motion and heart rate. The idea was to pump water into a bladder of reactants to produce carbon dioxide for inflation.
+I led the three-person electrical team for The Mazu, a freediving vest we built at UC Irvine with Theta Tau. We had five weeks to get the sensors and pump working together.
 
-![The two-board prototype after soldering and assembly.](electronics.jpeg)
+![The two boards we built for the vest.](electronics.jpeg)
 
-*The two-board prototype after soldering and assembly.*
+*The two boards we built for the vest.*
 
-## Why I dropped the solenoid
+The vest tracks depth, motion and heart rate. To inflate it, a pump adds water to a dry mixture that releases carbon dioxide.
 
-The first valve measured 5.5 Ω. At 12 V, the coil alone would draw about 26 W. I switched to a 4.2 W diaphragm pump so we could use a single lithium-polymer cell.
+My first design used a valve that needed 26 W. I switched to a 4.2 W pump so we could run it off one battery cell.
 
-The pump stuttered at startup. I added a 5 V pre-regulator and wrote a PWM soft start in C++. Flow rose from 0.6 to 1.0 L/min. On the bench, 500 mL took about 30 seconds.
+The pump kept stuttering when it started. I added a 5 V regulator and wrote C++ code to ramp up the pump speed. Flow went from 0.6 to 1.0 L/min. On the bench, it pumped half a liter in 30 seconds.
 
-![LTspice simulation of the actuator switching transient.](transient.png)
+![Simulating the switch in LTspice.](transient.png)
 
-*LTspice simulation of the actuator switching transient.*
+*Simulating the switch in LTspice.*
 
-## Ten schematic revisions
+I drew ten versions of the circuit in KiCad. The final design connects all three sensors to one ESP32-S3 over I²C.
 
-I drew revisions A through J in KiCad. An ESP32-S3 communicates with the MAX30102, BMI270 and MS5837 sensors over one I²C bus. The power circuit supplies 3.3 V, 5 V and 12 V rails.
+![The final schematic.](schematic.png)
 
-![Revision J of the electrical schematic.](schematic.png)
+*The final schematic.*
 
-*Revision J of the electrical schematic.*
+![The chest harness without the inflatable bladder.](harness.jpeg)
 
-![Chest harness with the electronics enclosure and no inflation bladder.](harness.jpeg)
+*The chest harness without the inflatable bladder.*
 
-*Chest harness with the electronics enclosure and no inflation bladder.*
+We tested the electronics and pump on the bench. We haven’t verified automatic inflation or confirmed how the vest works in water.
 
-The team tested the electronics and pump on the bench. Automatic triggering and in-water operation remain unverified.
-
-[← Portfolio](README.md) · [16S battery controller →](module.md)
+[← Portfolio](README.md) · [GridScope →](gridscope.md)

@@ -2,28 +2,24 @@
 
 # OverseerBMS
 
-A slow frequency sweep assumes the cell stays roughly the same throughout the test. I’m working on a small circuit that perturbs current and measures the voltage response at several frequencies at once.
+A battery can change while you’re testing it. I’m building a circuit to measure its impedance faster by testing several frequencies at once.
 
-![Simulated impedance compared with the reference circuit from 1 Hz to 1 kHz.](impedance.png)
+![Simulated impedance from 1 Hz to 1 kHz.](impedance.png)
 
-*Simulated impedance compared with the reference circuit from 1 Hz to 1 kHz.*
+*Simulated impedance from 1 Hz to 1 kHz.*
 
-## One frequency or ten?
+I compared ten frequencies applied together with the same ten tested one at a time. Combining them saves time, but their peaks can line up. To stay below the current limit, I have to make each signal smaller.
 
-I compared a stepped sine sweep with ten superimposed tones in simulation. Combining tones shortens the acquisition, but the peaks can add together. With a fixed current limit, each frequency gets a smaller share of the signal.
+![One frequency at a time versus all ten together.](comparison.png)
 
-![Stepped sine and multisine estimates under simulated measurement conditions.](comparison.png)
+*One frequency at a time versus all ten together.*
 
-*Stepped sine and multisine estimates under simulated measurement conditions.*
+The circuit varies the current and measures how the voltage changes. I’m using KiCad and ngspice to check how much the circuit itself changes the signal before I build it.
 
-## The measurement circuit
+![The measurement circuit in KiCad.](sheet.png)
 
-The proposed front end uses a controlled current sink, Kelvin voltage sensing and a shunt. I’m using KiCad and ngspice to check how the analog stages affect phase and gain before testing hardware.
+*The measurement circuit in KiCad.*
 
-![KiCad schematic of the analog front end.](sheet.png)
+[View on GitHub](https://github.com/armaans055/OverseerBMS)
 
-*KiCad schematic of the analog front end.*
-
-[Project files on GitHub](https://github.com/armaans055/OverseerBMS)
-
-[← Portfolio](README.md) · [12 V distribution panel →](distribution.md)
+[← Portfolio](README.md) · [The Mazu →](mazu.md)

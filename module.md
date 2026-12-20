@@ -2,41 +2,35 @@
 
 # 16S battery controller
 
-A weak cell can end a discharge while the rest of the string still has energy. I wanted to know how much capacity I could recover by sending energy from the fullest cell back to the stack.
+One weak cell can stop a battery pack from delivering power while the others still have charge. I wanted to see how much of that charge I could recover.
 
-![KiCad render of the monitor board and its sixteen flyback stages.](monitor.png)
+![The cell monitor in KiCad.](monitor.png)
 
-*KiCad render of the monitor board and its sixteen flyback stages.*
+*The cell monitor in KiCad.*
 
-## Moving charge between cells
+I designed two boards. One measures 16 cells and moves energy from the fullest cell back into the pack. The other measures current, controls the contactors and handles communication.
 
-I routed a monitor around the LTC6813-1 and sixteen LT8584 converters. A separate STM32G474 board handles contactors, current sensing, CAN FD and isoSPI. Both boards passed KiCad electrical and layout checks. The hardware has not been built or qualified.
+![Each block on the monitor board serves one cell.](monitor-layout.png)
 
-![Outer copper layers of the monitor board. Each repeated block serves one cell.](monitor-layout.png)
+*Each block on the monitor board serves one cell.*
 
-*Outer copper layers of the monitor board. Each repeated block serves one cell.*
+I built a virtual pack in PyBaMM. After six hours of active balancing, it delivered 3.26 Ah at 2 A, compared with 2.99 Ah without balancing.
 
-## Comparing like endpoints
+I also compared active balancing with passive balancing, which burns off excess charge as heat. To reach the same spread in charge, the active design lost 4.65 Wh and the passive design lost 23.12 Wh. I used 1 A for active balancing and 100 mA for passive balancing.
 
-I varied cell capacity and resistance in a PyBaMM pack model and used an extended Kalman filter to estimate charge. After six hours of balancing, a 2 A discharge delivered 3.258 Ah with active balancing and 2.992 Ah with balancing disabled.
+![The enclosure, boards and cells in FreeCAD.](exploded.png)
 
-At the same final spread in state of charge, simulated balancing losses fell from 23.12 Wh to 4.65 Wh. I modeled 1 A active balancing at 80% return efficiency and 100 mA passive balancing. The current difference matters when comparing convergence times.
+*The enclosure, boards and cells in FreeCAD.*
 
-![FreeCAD assembly showing the lid, circuit boards, cells and enclosure.](exploded.png)
+I tested what happens when a thermal contact comes loose. With weak cooling and extra heat at the lid, the board reached 81.2 °C in simulation. Losing both heat paths on one transistor pushed it to 98.3 °C.
 
-*FreeCAD assembly showing the lid, circuit boards, cells and enclosure.*
+![Board temperatures with and without a heat path to the lid.](bridge.png)
 
-## When a thermal contact lifts
+*Board temperatures with and without a heat path to the lid.*
 
-With one detached contact, weak cooling and extra heat at the lid, the worst modeled PCB temperature was 81.2 °C at 25 °C ambient. Losing both paths at Q101 raised it to 98.28 °C. That second failure is why the attachment design matters.
+I wrote the drivers in C and tested a separate control model in 25 scenarios. Both boards passed KiCad’s checks. I haven’t built the hardware yet.
 
-![Simulated board temperature with and without a heat path to the lid.](bridge.png)
-
-*Simulated board temperature with and without a heat path to the lid.*
-
-I wrote the embedded drivers in C and checked a separate supervisor model against 25 scenarios, including welded contacts and precharge timeouts.
-
-[Project files on GitHub](https://github.com/armaans055/module-16s)
+[View on GitHub](https://github.com/armaans055/module-16s)
 
 [Failure mode analysis](fmea.pdf)
 
